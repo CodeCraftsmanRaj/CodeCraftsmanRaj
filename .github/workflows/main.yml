@@ -16,6 +16,7 @@ permissions:
 jobs:
   update-readme:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # fail fast instead of hanging for GitHub's 6h job limit
     steps:
       - name: Checkout
         uses: actions/checkout@v4
