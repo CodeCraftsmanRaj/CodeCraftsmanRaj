@@ -17,6 +17,15 @@ PROFILE_CONFIG = 'profile.json'
 QUERY_COUNT = {'user_getter': 0, 'follower_getter': 0, 'graph_repos_stars': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
 
 
+def require_github_token():
+    """Stop before API calls when the shell has no authenticated token."""
+    if not os.environ.get('ACCESS_TOKEN'):
+        raise SystemExit(
+            'ACCESS_TOKEN is not set. Export USER_NAME and ACCESS_TOKEN in this terminal, then run: '
+            'uv run today.py'
+        )
+
+
 def daily_readme(start_date):
     """
     Returns the duration of coding experience since the given start_date.
@@ -572,6 +581,7 @@ if __name__ == '__main__':
     Each stat is computed independently: if one fails (rate limits, bad data, etc.), the run continues
     and writes whatever it did manage to fetch, instead of crashing and updating nothing.
     """
+    require_github_token()
     print('Calculation times:')
 
     # define global variable for owner ID and calculate user's creation date
